@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ko" class="theme-light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>세인투 5기 5조의 첫 만남</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- PNG Export -->
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+
+  <style>
+    /* ===================== RESET & BASE ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root,
+    html.theme-dark {
+      --bg: #0A0A0A;
+      --surface: #141414;
+      --surface-2: #1e1e1e;
+      --text: #EDEDED;
+      --text-2: #888888;
+      --accent: #3b82f6;
+      --accent-secondary: #06b6d4;
+      --border: rgba(255,255,255,0.08);
+      --positive: #10b981;
+    }
+
+    html.theme-light {
+      --bg: #FAFAF9;
+      --surface: #FFFFFF;
+      --surface-2: #f4f4f5;
+      --text: #0f172a;
+      --text-2: #64748b;
+      --accent: #3b82f6;
+      --accent-secondary: #06b6d4;
+      --border: rgba(0,0,0,0.08);
+      --positive: #059669;
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+      letter-spacing: -0.011em;
+      -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    /* ===================== TYPOGRAPHY ===================== */
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 600; letter-spacing: -0.02em; }
+    h3 { font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 600; }
+    p  { color: var(--text-2); }
+
+    /* ===================== UTILITY MENU ===================== */
+    .menu-container {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+    }
+    .menu-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+    .menu-toggle:hover {
+      background: var(--surface-2);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .menu-dropdown {
+      display: none;
+      position: absolute;
+      top: 48px;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      min-width: 160px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+    }
+    .menu-dropdown.open { display: block; }
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.875rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.1s;
+    }
+    .menu-btn:hover { background: var(--surface-2); }
+
+    /* ===================== ANIMATIONS ===================== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+      50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+    }
+    @keyframes pulseGlowOrange {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7); }
+      50% { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); }
+    }
+    @keyframes pulseGlowPurple {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.7); }
+      50% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0); }
+    }
+    @keyframes pulseGlowRed {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    }
+    @keyframes pulseGlowGreen {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+    }
+    @keyframes pulseGlowTeal {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7); }
+      50% { box-shadow: 0 0 0 8px rgba(6, 182, 212, 0); }
+    }
+
+    .animate { animation: fadeInUp 0.5s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+    .delay-6 { animation-delay: 0.6s; }
+
+    /* ===================== CARD NEWS SPECIFIC ===================== */
+    main {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .carousel-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .carousel-wrapper {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    .carousel {
+      display: flex;
+      width: 600%;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .card-slide {
+      flex: 0 0 calc(100% / 6);
+      width: calc(100% / 6);
+      display: flex;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      animation: slideInUp 0.6s ease both;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 380px;
+    }
+
+    html.theme-dark .card {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card-number {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: white;
+      animation: pulseGlow 2s infinite;
+    }
+
+    .card-slide:nth-child(1) .card-number { animation: pulseGlow 2s infinite; }
+    .card-slide:nth-child(2) .card-number { animation: pulseGlowOrange 2s infinite; background: linear-gradient(135deg, #f97316 0%, #fb923c 100%); }
+    .card-slide:nth-child(3) .card-number { animation: pulseGlowPurple 2s infinite; background: linear-gradient(135deg, #a855f7 0%, #d946ef 100%); }
+    .card-slide:nth-child(4) .card-number { animation: pulseGlowRed 2s infinite; background: linear-gradient(135deg, #ef4444 0%, #f87171 100%); }
+    .card-slide:nth-child(5) .card-number { animation: pulseGlowGreen 2s infinite; background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%); }
+    .card-slide:nth-child(6) .card-number { animation: pulseGlowTeal 2s infinite; background: linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%); }
+
+    .card-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .card-icon-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px 0;
+      position: relative;
+    }
+
+    .card-icon {
+      font-size: 56px;
+      animation: pulseGlow 2.5s infinite;
+      display: inline-block;
+    }
+
+    .card-slide:nth-child(2) .card-icon { animation: pulseGlowOrange 2.5s infinite; }
+    .card-slide:nth-child(3) .card-icon { animation: pulseGlowPurple 2.5s infinite; }
+    .card-slide:nth-child(4) .card-icon { animation: pulseGlowRed 2.5s infinite; }
+    .card-slide:nth-child(5) .card-icon { animation: pulseGlowGreen 2.5s infinite; }
+    .card-slide:nth-child(6) .card-icon { animation: pulseGlowTeal 2.5s infinite; }
+
+    .card-icon-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .card-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+      justify-content: center;
+    }
+
+    .keyword {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .card-slide:nth-child(2) .keyword { border-color: rgba(249, 115, 22, 0.3); color: #f97316; }
+    .card-slide:nth-child(3) .keyword { border-color: rgba(168, 85, 247, 0.3); color: #a855f7; }
+    .card-slide:nth-child(4) .keyword { border-color: rgba(239, 68, 68, 0.3); color: #ef4444; }
+    .card-slide:nth-child(5) .keyword { border-color: rgba(34, 197, 94, 0.3); color: #22c55e; }
+    .card-slide:nth-child(6) .keyword { border-color: rgba(6, 182, 212, 0.3); color: #06b6d4; }
+
+    html.theme-dark .keyword {
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .keyword::before {
+      content: '#';
+    }
+
+    .card-description {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-2);
+      margin: 16px 0;
+    }
+
+    .card-checkmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--positive);
+      font-weight: 500;
+      margin-top: 12px;
+    }
+
+    .checkmark-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+      border-radius: 50%;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .card-slide:nth-child(2) .checkmark-icon { background: linear-gradient(135deg, #f97316 0%, #fb923c 100%); }
+    .card-slide:nth-child(3) .checkmark-icon { background: linear-gradient(135deg, #a855f7 0%, #d946ef 100%); }
+    .card-slide:nth-child(4) .checkmark-icon { background: linear-gradient(135deg, #ef4444 0%, #f87171 100%); }
+    .card-slide:nth-child(5) .checkmark-icon { background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%); }
+    .card-slide:nth-child(6) .checkmark-icon { background: linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%); }
+
+    /* ===================== NAVIGATION ===================== */
+    .nav-container {
+      padding: 20px 16px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .nav-button {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .nav-button:hover:not(:disabled) {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .nav-button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .nav-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 4px;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+    }
+
+    .dot:nth-child(1).active { background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%); box-shadow: 0 0 10px rgba(59, 130, 246, 0.5); }
+    .dot:nth-child(2).active { background: linear-gradient(135deg, #f97316 0%, #fb923c 100%); box-shadow: 0 0 10px rgba(249, 115, 22, 0.5); }
+    .dot:nth-child(3).active { background: linear-gradient(135deg, #a855f7 0%, #d946ef 100%); box-shadow: 0 0 10px rgba(168, 85, 247, 0.5); }
+    .dot:nth-child(4).active { background: linear-gradient(135deg, #ef4444 0%, #f87171 100%); box-shadow: 0 0 10px rgba(239, 68, 68, 0.5); }
+    .dot:nth-child(5).active { background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%); box-shadow: 0 0 10px rgba(34, 197, 94, 0.5); }
+    .dot:nth-child(6).active { background: linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%); box-shadow: 0 0 10px rgba(6, 182, 212, 0.5); }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 480px) {
+      .carousel-container {
+        padding: 20px 12px 0px 12px;
+      }
+      .card {
+        min-height: 360px;
+        padding: 20px 16px;
+      }
+      .card-title {
+        font-size: 18px;
+      }
+      .card-icon {
+        font-size: 40px;
+      }
+      .card-header {
+        margin-bottom: 12px;
+      }
+      .card-icon-wrapper {
+        margin: 12px 0;
+      }
+      .card-keywords {
+        margin: 10px 0;
+      }
+      .card-description {
+        font-size: 14px;
+        margin: 10px 0;
+      }
+      .card-checkmark {
+        margin-top: 8px;
+        font-size: 13px;
+      }
+      .nav-container {
+        padding: 12px 12px;
+        gap: 10px;
+      }
+    }
+
+    /* ===================== ACCESSIBILITY ===================== */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 16px;
+      background: var(--accent);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+      z-index: 9999;
+    }
+    .skip-link:focus { top: 16px; }
+
+    *:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ===================== PRINT ===================== */
+    @media print {
+      .menu-container { display: none !important; }
+      .nav-container { display: none !important; }
+      body { background: white; color: black; }
+      .card { border: 1px solid #ddd; box-shadow: none; }
+    }
+
+    /* ===================== REDUCED MOTION ===================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip link for accessibility -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Utility Menu -->
+  <div class="menu-container">
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Options menu">⋯</button>
+    <div class="menu-dropdown" id="menuDropdown">
+      <button class="menu-btn" onclick="cycleTheme()">
+        <span>◐</span> Toggle theme
+      </button>
+      <button class="menu-btn" onclick="downloadPNG()">
+        <span>⤓</span> Download PNG
+      </button>
+      <button class="menu-btn" onclick="window.print()">
+        <span>⎙</span> Print / PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <div class="carousel-container">
+      <div class="carousel-wrapper">
+        <div class="carousel" id="carousel">
+          <!-- Card 1 -->
+          <div class="card-slide">
+            <div class="card animate delay-1">
+              <div class="card-header">
+                <div class="card-number">1</div>
+                <div class="card-title">팀 구성 소개</div>
+              </div>
+              <div class="card-icon-wrapper">
+                <div>
+                  <div class="card-icon">👥</div>
+                  <div class="card-icon-label">22명 구성</div>
+                </div>
+              </div>
+              <div class="card-keywords">
+                <span class="keyword">22명</span>
+                <span class="keyword">중고급조</span>
+                <span class="keyword">5기</span>
+              </div>
+              <div class="card-description">
+                세인투 5기 5조가 22명의 조원으로 본격 출범했습니다. 중고급 수준의 활동을 함께 전개할 준비가 완료되었습니다.
+              </div>
+              <div class="card-checkmark">
+                <div class="checkmark-icon">✓</div>
+                팀 공식 시작
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card-slide">
+            <div class="card animate delay-2">
+              <div class="card-header">
+                <div class="card-number">2</div>
+                <div class="card-title">조원 환영</div>
+              </div>
+              <div class="card-icon-wrapper">
+                <div>
+                  <div class="card-icon">🎉</div>
+                  <div class="card-icon-label">함께 시작</div>
+                </div>
+              </div>
+              <div class="card-keywords">
+                <span class="keyword">순차입장</span>
+                <span class="keyword">환영</span>
+                <span class="keyword">분위기</span>
+              </div>
+              <div class="card-description">
+                22명의 조원들이 순차적으로 입장하며 따뜻한 환영을 받았습니다. 팀의 긍정적인 분위기가 형성되었습니다.
+              </div>
+              <div class="card-checkmark">
+                <div class="checkmark-icon">✓</div>
+                함께하는 기대감
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card-slide">
+            <div class="card animate delay-3">
+              <div class="card-header">
+                <div class="card-number">3</div>
+                <div class="card-title">닉네임 통일</div>
+              </div>
+              <div class="card-icon-wrapper">
+                <div>
+                  <div class="card-icon">🏷️</div>
+                  <div class="card-icon-label">정보관리</div>
+                </div>
+              </div>
+              <div class="card-keywords">
+                <span class="keyword">정보관리</span>
+                <span class="keyword">통일</span>
+                <span class="keyword">명확성</span>
+              </div>
+              <div class="card-description">
+                카페, 카카오톡, 현재 방 등 여러 플랫폼에서 사용할 닉네임을 '5기 닉네임' 형식으로 통일했습니다. 누가 누구인지 분별 가능하게 합니다.
+              </div>
+              <div class="card-checkmark">
+                <div class="checkmark-icon">✓</div>
+                활동 누락 방지
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card-slide">
+            <div class="card animate delay-4">
+              <div class="card-header">
+                <div class="card-number">4</div>
+                <div class="card-title">협력 성장</div>
+              </div>
+              <div class="card-icon-wrapper">
+                <div>
+                  <div class="card-icon">🎯</div>
+                  <div class="card-icon-label">함께 성장</div>
+                </div>
+              </div>
+              <div class="card-keywords">
+                <span class="keyword">협력성장</span>
+                <span class="keyword">텐션</span>
+                <span class="keyword">아이디어</span>
+              </div>
+              <div class="card-description">
+                각자의 경험을 연결해 혼자 생각 못한 결과를 함께 만들어갑시다. 텐션을 높이고 함께 성장하는 팀 문화를 지향합니다.
+              </div>
+              <div class="card-checkmark">
+                <div class="checkmark-icon">✓</div>
+                함께 달리기
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="card-slide">
+            <div class="card animate delay-5">
+              <div class="card-header">
+                <div class="card-number">5</div>
+                <div class="card-title">AI 시대의 학습 태도</div>
+              </div>
+              <div class="card-icon-wrapper">
+                <div>
+                  <div class="card-icon">🧠</div>
+                  <div class="card-icon-label">배움 멈추지 않기</div>
+                </div>
+              </div>
+              <div class="card-keywords">
+                <span class="keyword">배움</span>
+                <span class="keyword">실행</span>
+                <span class="keyword">성장</span>
+              </div>
+              <div class="card-description">
+                "AI 시대의 무서운 건 실력이 부족한 게 아니라 배우는 걸 멈추는 순간"입니다. 이번 주는 '아는 사람'보다 '실행하는 사람'으로 살아봅시다.
+              </div>
+              <div class="card-checkmark">
+                <div class="checkmark-icon">✓</div>
+                배움 멈추지 않기
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="card-slide">
+            <div class="card animate delay-6">
+              <div class="card-header">
+                <div class="card-number">6</div>
+                <div class="card-title">활동 공식 시작</div>
+              </div>
+              <div class="card-icon-wrapper">
+                <div>
+                  <div class="card-icon">🚀</div>
+                  <div class="card-icon-label">START</div>
+                </div>
+              </div>
+              <div class="card-keywords">
+                <span class="keyword">5월11일</span>
+                <span class="keyword">원요일</span>
+                <span class="keyword">시작</span>
+              </div>
+              <div class="card-description">
+                5월 11일 원요일부터 세인투 5기 5조의 적극적 활동이 시작됩니다. 순을 잡고 함께 나아갈 준비 완료입니다.
+              </div>
+              <div class="card-checkmark">
+                <div class="checkmark-icon">✓</div>
+                새로운 여정 시작
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-container">
+      <button class="nav-button" id="prevBtn" onclick="prevSlide()">◀</button>
+      <div class="nav-dots" id="dotsContainer"></div>
+      <button class="nav-button" id="nextBtn" onclick="nextSlide()">▶</button>
+    </div>
+  </main>
+
+  <script>
+    // ===================== CAROUSEL =====================
+    var currentSlide = 0;
+    var totalSlides = 6;
+    var startX = 0;
+    var currentX = 0;
+    var isDragging = false;
+
+    function showSlide(index) {
+      var carousel = document.getElementById('carousel');
+      var offset = -index * (100 / totalSlides);
+      carousel.style.transform = 'translateX(' + offset + '%)';
+
+      updateDots(index);
+      updateButtons();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        showSlide(currentSlide);
+      }
+    }
+
+    function updateDots(active) {
+      var dots = document.querySelectorAll('.dot');
+      dots.forEach(function(dot, index) {
+        if (index === active) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+    }
+
+    function updateButtons() {
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+    }
+
+    function initDots() {
+      var dotsContainer = document.getElementById('dotsContainer');
+      for (var i = 0; i < totalSlides; i++) {
+        var dot = document.createElement('div');
+        dot.className = 'dot';
+        dot.onclick = function(index) {
+          return function() {
+            currentSlide = index;
+            showSlide(currentSlide);
+          };
+        }(i);
+        dotsContainer.appendChild(dot);
+      }
+      updateDots(0);
+    }
+
+    // ===================== TOUCH/SWIPE SUPPORT =====================
+    var carousel = document.getElementById('carousel');
+
+    carousel.addEventListener('touchstart', function(e) {
+      startX = e.touches[0].clientX;
+      isDragging = true;
+    }, false);
+
+    carousel.addEventListener('touchmove', function(e) {
+      if (!isDragging) return;
+      currentX = e.touches[0].clientX;
+    }, false);
+
+    carousel.addEventListener('touchend', function(e) {
+      isDragging = false;
+      var diff = startX - currentX;
+      var threshold = 50;
+
+      if (Math.abs(diff) > threshold) {
+        if (diff > 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+      }
+    }, false);
+
+    // ===================== MOUSE SWIPE SUPPORT =====================
+    carousel.addEventListener('mousedown', function(e) {
+      startX = e.clientX;
+      isDragging = true;
+    }, false);
+
+    carousel.addEventListener('mousemove', function(e) {
+      if (!isDragging) return;
+      currentX = e.clientX;
+    }, false);
+
+    carousel.addEventListener('mouseup', function(e) {
+      isDragging = false;
+      var diff = startX - currentX;
+      var threshold = 50;
+
+      if (Math.abs(diff) > threshold) {
+        if (diff > 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+      }
+    }, false);
+
+    carousel.addEventListener('mouseleave', function(e) {
+      isDragging = false;
+    }, false);
+
+    // ===================== KEYBOARD NAVIGATION =====================
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'ArrowRight') nextSlide();
+    });
+
+    // ===================== THEME =====================
+    var themes = ['light', 'dark'];
+    var currentTheme = 0;
+
+    function cycleTheme() {
+      currentTheme = (currentTheme + 1) % themes.length;
+      var theme = themes[currentTheme];
+      document.documentElement.className = 'theme-' + theme;
+      try { localStorage.setItem('theme', theme); } catch(e) {}
+    }
+
+    // Restore saved theme
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved && themes.indexOf(saved) !== -1) {
+        currentTheme = themes.indexOf(saved);
+        document.documentElement.className = 'theme-' + saved;
+      }
+    } catch(e) {}
+
+    // ===================== MENU =====================
+    function toggleMenu() {
+      var dropdown = document.getElementById('menuDropdown');
+      dropdown.classList.toggle('open');
+    }
+
+    document.addEventListener('click', function(e) {
+      var container = document.querySelector('.menu-container');
+      if (container && !container.contains(e.target)) {
+        document.getElementById('menuDropdown').classList.remove('open');
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.getElementById('menuDropdown').classList.remove('open');
+      }
+    });
+
+    // ===================== PNG DOWNLOAD =====================
+    function downloadPNG() {
+      var menu = document.querySelector('.menu-container');
+      menu.style.display = 'none';
+      htmlToImage.toPng(document.body, { pixelRatio: 2 })
+        .then(function(dataUrl) {
+          var link = document.createElement('a');
+          link.download = 'seintu-5group-cardnews.png';
+          link.href = dataUrl;
+          link.click();
+        })
+        .finally(function() {
+          menu.style.display = '';
+        });
+    }
+
+    // ===================== INIT =====================
+    document.addEventListener('DOMContentLoaded', function() {
+      initDots();
+      showSlide(0);
+    });
+  </script>
+
+</body>
+</html>
